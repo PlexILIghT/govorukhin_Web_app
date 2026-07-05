@@ -1,0 +1,12 @@
+services:
+  waf:
+    image: owasp/modsecurity-crs:nginx
+    ports:
+      - "80:80"
+    environment:
+      - BACKEND=http://localhost:8000
+      - PARANOIA=1
+      - BLOCKING_PARANOIA=1
+      - ANOMALY_INBOUND=5
+      - ANOMALY_OUTBOUND=4
+    restart: unless-stopped
